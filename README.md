@@ -1,3 +1,6 @@
+> **This fork / branch `b1-se-plus-idex`:** Marlin 2.1.3 for a BIQU B1 SE Plus with the BTT IDEX kit and independent dual Z (BTT SKR 2, STM32F429).
+> Notes on the port, the flashing gotchas and remote updates via OctoPrint are in **[B1-SE-PLUS-IDEX/](B1-SE-PLUS-IDEX/README.md)**.
+
 <p align="center"><img src="buildroot/share/pixmaps/logo/marlin-outrun-nf-500.png" height="250" alt="MarlinFirmware's logo" /></p>
 
 <h1 align="center">Marlin 3D Printer Firmware</h1>
