@@ -39,7 +39,11 @@ Then every compile-time default was checked against the *running* firmware: `M50
 All matched except print acceleration: BTT's later "decrease speed" commit uses 400,
 the printer had always run 500 → kept **500**.
 
-## Independent dual Z (reconstructed)
+## Independent dual Z (reconstructed — then turned off)
+
+> **Update after commissioning:** this printer's Z motors turned out to share one
+> driver, so Z2 and `G34` are disabled. See README → "Lessons from commissioning".
+> The original reconstruction is kept below for reference.
 
 BTT never published source for the double-Z variant. Reconstructed from the running
 printer: `M122` shows a Z2 driver, `M503` shows `M422 S1 X12 Y155` / `M422 S2 X230 Y155`
@@ -57,7 +61,7 @@ printer: `M122` shows a Z2 driver, `M503` shows `M422 S1 X12 Y155` / `M422 S2 X2
 | `module/motion.cpp` | Mirrored mode soft endstop uses `DEFAULT_MIRROR_X_OFFSET` |
 | `gcode/control/M605.cpp` | `update_software_endstops(X_AXIS)` after every mode change; mirrored mode also runs `EVENT_GCODE_IDEX_AFTER_MODECHANGE` (`G28X`) |
 | `gcode/feature/pause/M125.cpp`, `M600.cpp` | T1 parks at `NOZZLE_PARK_POINT2` (right side) |
-| `pins/stm32f4/pins_BTT_SKR_V2_0_common.h` | Behind `#define B1_SE_PLUS_IDEX`: EXP-MOT M1→X2, M2→Z2; `X_MAX_PIN = Z_STOP_PIN` (X2 endstop); `PROBE_ENABLE_PIN PE8` (strain gauge); FAN0=PB5, FAN1=PB7, controller fan PB6 |
+| `pins/stm32f4/pins_BTT_SKR_V2_0_common.h` | Behind `#define B1_SE_PLUS_IDEX`: EXP-MOT M1→X2, M2→Z2; `X_MAX_PIN = Z_STOP_PIN` (X2 endstop); `PROBE_ENABLE_PIN PE8` (strain gauge); FAN0=PB7, FAN1=PB5 (**swapped vs BTT**, who had PB5/PB7 — wrong for this printer), controller fan PB6 |
 
 BTT edited the pins file unconditionally; here it's gated by `B1_SE_PLUS_IDEX` in
 `Configuration.h` so the stock SKR 2 mapping is untouched otherwise.
@@ -90,4 +94,5 @@ Two non-obvious things:
 | `E1_CURRENT 800` | Matches the running printer (`M906 T1 E800`), E0 is 950 |
 | `BINARY_FILE_TRANSFER` + `CUSTOM_FIRMWARE_UPLOAD` on | Remote flashing from OctoPrint (see FLASHING.md) |
 | TFT Color UI / SPI TFT off | Example config assumed a different screen |
+| `STARTUP_COMMANDS "M122 I"` | Re-init TMC drivers after boot; EXP-MOT driver can miss setup at power-on |
 | `default_envs = STM32F429VG_btt` | Board's MCU (old env name `BIGTREE_SKR_2_F429`) |

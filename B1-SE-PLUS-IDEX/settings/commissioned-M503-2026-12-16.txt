@@ -1,0 +1,95 @@
+; Linear Units:
+  G21 ; (mm)
+; Auto Temp Control:
+  M104 S210 B250 F0.1000
+; Temperature Units:
+  M149 C ; Units in Celsius
+; Filament settings (Disabled):
+  M200 S0
+  M200 T0 D1.7500
+  M200 T1 D1.7500
+; Steps per unit:
+  M92 X80.0000 Y80.0000 Z400.0000 E92.0000
+; Max feedrates (units/s):
+  M203 X120.0000 Y120.0000 Z10.0000 E65.0000
+; Max Acceleration (units/s2):
+  M201 X1000.0000 Y1000.0000 Z100.0000 E10000.0000
+; Acceleration (units/s2) (P<print-accel> R<retract-accel> T<travel-accel>):
+  M204 P500.0000 R500.0000 T500.0000
+; Advanced (B<min_segment_time_us> S<min_feedrate> T<min_travel_feedrate> J<junc_dev>):
+  M205 B20000 S0.0000 T0.0000 J0.0100
+; Home offset:
+  M206 X0.0000 Y0.0000 Z0.0000
+; Hotend offsets:
+  M218 T1 X321.5000 Y0.2000 Z-1.500
+; Auto Bed Leveling:
+  M420 S1 Z0.0000 ; Leveling ON
+  G29 W I0 J0 Z-0.34550
+  G29 W I1 J0 Z-0.27550
+  G29 W I2 J0 Z-0.29700
+  G29 W I3 J0 Z-0.20550
+  G29 W I4 J0 Z-0.20200
+  G29 W I5 J0 Z-0.30500
+  G29 W I0 J1 Z-0.23700
+  G29 W I1 J1 Z-0.20550
+  G29 W I2 J1 Z-0.16550
+  G29 W I3 J1 Z-0.07700
+  G29 W I4 J1 Z-0.02950
+  G29 W I5 J1 Z-0.09700
+  G29 W I0 J2 Z-0.23800
+  G29 W I1 J2 Z-0.21550
+  G29 W I2 J2 Z-0.11050
+  G29 W I3 J2 Z-0.05950
+  G29 W I4 J2 Z0.04700
+  G29 W I5 J2 Z-0.03700
+  G29 W I0 J3 Z-0.28200
+  G29 W I1 J3 Z-0.21700
+  G29 W I2 J3 Z-0.11450
+  G29 W I3 J3 Z-0.10950
+  G29 W I4 J3 Z0.00050
+  G29 W I5 J3 Z-0.04950
+  G29 W I0 J4 Z-0.38450
+  G29 W I1 J4 Z-0.32700
+  G29 W I2 J4 Z-0.18050
+  G29 W I3 J4 Z-0.18200
+  G29 W I4 J4 Z-0.03950
+  G29 W I5 J4 Z-0.04950
+  G29 W I0 J5 Z-0.49400
+  G29 W I1 J5 Z-0.44450
+  G29 W I2 J5 Z-0.26550
+  G29 W I3 J5 Z-0.28800
+  G29 W I4 J5 Z-0.60000
+  G29 W I5 J5 Z-0.08800
+; Hotend PID:
+  M301 P22.2000 I1.0800 D114.0000
+  M301 P22.2000 I1.0800 D114.0000
+; Bed PID:
+  M304 P151.7800 I28.4500 D539.8900
+; Controller Fan:
+  M710 S255 I0 A1 D60 ; (100% 0%)
+; Z-Probe Offset:
+  M851 X0 Y0 Z0.0800 ; (mm)
+; Stepper driver current:
+  M906 X800 Y800 Z800
+  M906 I1 X800
+  M906 T0 E950
+  M906 T1 E800
+; Hybrid Threshold:
+  M913 X120 Y120 Z20
+  M913 I2 X1928
+  M913 T0 E30
+  M913 T1 E30
+; Driver stepping mode:
+  M569 S1 X Y Z
+  M569 S1 I1 X
+  M569 S1 T0 E
+  M569 S1 T1 E
+; Hotend Idle Timeout:
+  M86 B0 E0 S600 T180
+; Filament load/unload:
+  M603 T0 L350.0000 U450.0000 ; (mm)
+  M603 T1 L350.0000 U450.0000 ; (mm)
+; Tool-changing:
+  M217 Z2.0000
+; Filament runout sensor:
+  M412 S1 ; Sensor ON

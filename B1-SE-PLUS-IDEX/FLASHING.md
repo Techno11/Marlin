@@ -115,3 +115,6 @@ is **F429** (read the chip — photo check). The old BTT binary was built for F4
 - A new layout resets them: `M502`, `M500`, then
   [settings/restore-calibration.gcode](settings/restore-calibration.gcode), then
   re-probe the mesh (`G28`, `G29`, `M500`).
+
+Builds that changed the layout so far: removing the Z2 driver (one fewer stepper
+current to store). Before a flash like that, save `M503` output so you can restore.
