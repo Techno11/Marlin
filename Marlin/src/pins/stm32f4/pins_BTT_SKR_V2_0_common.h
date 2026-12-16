@@ -40,8 +40,8 @@
   #define BTT_MOTOR_EXPANSION
   #define X_MAX_PIN                    Z_STOP_PIN
   #define PROBE_ENABLE_PIN                  PE8
-  #define FAN0_PIN                          PB5
-  #define FAN1_PIN                          PB7
+  #define FAN0_PIN                          PB7   // T0 part fan (board FAN0 header). BTT source had PB5/PB7 swapped vs this printer's wiring (verified 2026-12-16)
+  #define FAN1_PIN                          PB5   // T1 part fan (board FAN2 header)
   #define FAN2_PIN                          -1
 #endif
 

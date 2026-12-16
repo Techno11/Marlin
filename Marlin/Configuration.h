@@ -177,7 +177,7 @@
 #define Z_DRIVER_TYPE  TMC2208  // TMC2225
 #define X2_DRIVER_TYPE TMC2208
 //#define Y2_DRIVER_TYPE A4988
-#define Z2_DRIVER_TYPE TMC2208  // Independent dual Z: Z2 on BTT EXP-MOT module M2
+//#define Z2_DRIVER_TYPE TMC2208  // Off: this printer's two Z motors are both on the SKR 2 dual-Z sockets (one driver); EXP-MOT M2 is empty (M122 open-load, 2026-12-16). Enable + G34 only if a Z motor is moved to M2.
 //#define Z3_DRIVER_TYPE A4988
 //#define Z4_DRIVER_TYPE A4988
 //#define I_DRIVER_TYPE  A4988

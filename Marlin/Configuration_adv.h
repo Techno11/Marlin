@@ -1057,7 +1057,7 @@
  * Z Steppers Auto-Alignment
  * Add the G34 command to align multiple Z steppers using a bed probe.
  */
-#define Z_STEPPER_AUTO_ALIGN
+//#define Z_STEPPER_AUTO_ALIGN   // Off: needs Z2 on its own driver (see Z2_DRIVER_TYPE)
 #if ENABLED(Z_STEPPER_AUTO_ALIGN)
   /**
    * Define probe X and Y positions for Z1, Z2 [, Z3 [, Z4]]
@@ -4275,7 +4275,7 @@
  *
  * Execute certain G-code commands immediately after power-on.
  */
-//#define STARTUP_COMMANDS "M17 Z"
+#define STARTUP_COMMANDS "M122 I"   // Re-init TMC drivers after boot: the EXP-MOT (X2) driver sometimes misses UART setup at power-on (2026-12-16)
 
 /**
  * G-code Macros
