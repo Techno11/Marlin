@@ -136,6 +136,10 @@ void GcodeSuite::M600() {
 
   xyz_pos_t park_point NOZZLE_PARK_POINT;
 
+  #ifdef NOZZLE_PARK_POINT2
+    if (motion.extruder != 0) { const xyz_pos_t park_point2 = NOZZLE_PARK_POINT2; park_point = park_point2; }
+  #endif
+
   // Move XY axes to filament change position or given position
   NUM_AXIS_CODE(
     if (parser.seenval('X')) park_point.x = parser.linearval('X'),

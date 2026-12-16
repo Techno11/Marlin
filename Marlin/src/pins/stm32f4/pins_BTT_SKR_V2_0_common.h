@@ -29,6 +29,22 @@
 // https://github.com/bigtreetech/BTT-Expansion-module/tree/master/BTT%20EXP-MOT
 //#define BTT_MOTOR_EXPANSION
 
+#if ENABLED(B1_SE_PLUS_IDEX)
+  /**
+   * BIQU B1 SE Plus IDEX kit (BTT):
+   *  - EXP-MOT module: M1 = X2, M2 = Z2
+   *  - X2 (X_MAX) endstop on Z-STOP; Z homes with the nozzle strain-gauge probe
+   *  - Strain gauge enable on PE8
+   *  - Part fans: Fan0 = PB5, Fan1 = PB7, controller fan PB6 (set in Configuration_adv.h)
+   */
+  #define BTT_MOTOR_EXPANSION
+  #define X_MAX_PIN                    Z_STOP_PIN
+  #define PROBE_ENABLE_PIN                  PE8
+  #define FAN0_PIN                          PB5
+  #define FAN1_PIN                          PB7
+  #define FAN2_PIN                          -1
+#endif
+
 #if ALL(HAS_WIRED_LCD, BTT_MOTOR_EXPANSION)
   #if ANY(CR10_STOCKDISPLAY, ENDER2_STOCKDISPLAY)
     #define EXP_MOT_USE_EXP2_ONLY 1
@@ -332,6 +348,35 @@
    * NB In EXP_MOT_USE_EXP2_ONLY mode EXP1 is not used and M2EN and M3EN need to be jumpered to M1EN
    */
 
+  #if ENABLED(B1_SE_PLUS_IDEX)
+    // M1 on Driver Expansion Module
+    #define X2_STEP_PIN                EXP2_06_PIN
+    #define X2_DIR_PIN                 EXP2_05_PIN
+    #define X2_ENABLE_PIN              EXP2_07_PIN
+    #if !EXP_MOT_USE_EXP2_ONLY
+      #define X2_DIAG_PIN              EXP1_05_PIN
+      #define X2_CS_PIN                EXP1_06_PIN
+      #if HAS_TMC_UART
+        #define X2_SERIAL_TX_PIN       EXP1_06_PIN
+      #endif
+    #endif
+
+    // M2 on Driver Expansion Module
+    #define Z2_STEP_PIN                EXP2_03_PIN
+    #define Z2_DIR_PIN                 EXP2_04_PIN
+    #if !EXP_MOT_USE_EXP2_ONLY
+      #define Z2_ENABLE_PIN            EXP1_08_PIN
+      #define Z2_DIAG_PIN              EXP1_03_PIN
+      #define Z2_CS_PIN                EXP1_04_PIN
+      #if HAS_TMC_UART
+        #define Z2_SERIAL_TX_PIN       EXP1_04_PIN
+      #endif
+    #else
+      #define Z2_ENABLE_PIN            EXP2_07_PIN
+    #endif
+
+  #else
+
   // M1 on Driver Expansion Module
   #define E2_STEP_PIN                EXP2_06_PIN
   #define E2_DIR_PIN                 EXP2_05_PIN
@@ -356,6 +401,8 @@
     #endif
   #else
     #define E3_ENABLE_PIN            EXP2_07_PIN
+  #endif
+
   #endif
 
   // M3 on Driver Expansion Module

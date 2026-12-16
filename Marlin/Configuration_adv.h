@@ -1958,7 +1958,7 @@
    *  - SDSORT_CACHE_NAMES will retain the sorted file listing in RAM. (Expensive!)
    *  - SDSORT_DYNAMIC_RAM only uses RAM when the SD menu is visible. (Use with caution!)
    */
-  #define SDCARD_SORT_ALPHA
+  //#define SDCARD_SORT_ALPHA
 
   // SD Card Sorting options
   #if ENABLED(SDCARD_SORT_ALPHA)
@@ -3733,8 +3733,10 @@
 
   /**
    * Step on both rising and falling edge signals (as with a square wave).
+   * IDEX: Must stay disabled. X2_STEP_WRITE (step scaling) requires normal step pulses.
    */
-  #define EDGE_STEPPING
+  //#define EDGE_STEPPING
+  #define NO_EDGE_STEPPING_WARNING  // Intentional for IDEX X2 step scaling
 
   /**
    * Enable M122 debugging command for TMC stepper drivers.
@@ -4429,8 +4431,8 @@
   #if ENABLED(HOST_PROMPT_SUPPORT)
     #define HOST_STATUS_NOTIFICATIONS     // Send some status messages to the host as notifications
   #endif
-  #define HOST_START_MENU_ITEM            // Add a menu item that tells the host to start
-  #define HOST_SHUTDOWN_MENU_ITEM         // Add a menu item that tells the host to shut down
+  //#define HOST_START_MENU_ITEM            // Add a menu item that tells the host to start
+  //#define HOST_SHUTDOWN_MENU_ITEM         // Add a menu item that tells the host to shut down
 #endif
 
 // @section extras

@@ -161,7 +161,19 @@ void reset_stepper_drivers();    // Called by settings.load / settings.reset
   #endif
   #define X2_STEP_INIT() SET_OUTPUT(X2_STEP_PIN)
   #ifndef X2_STEP_WRITE
-    #define X2_STEP_WRITE(STATE) WRITE(X2_STEP_PIN,STATE)
+    #if defined(X2_STEPS_SCALE) && defined(X2_STEPS_BASE)
+      // B1 SE Plus IDEX (BTT): X2 needs X2_STEPS_SCALE/X2_STEPS_BASE as many steps as X1.
+      // Each expansion site keeps its own counter; pulse start/stop sites stay paired.
+      #define X2_STEP_WRITE(STATE) do{ \
+        static int32_t x2 = 0; bool wrte = false; \
+        if (X2_DIR_READ()) x2 += X2_STEPS_SCALE; else x2 -= X2_STEPS_SCALE; \
+        if (x2 >= X2_STEPS_BASE) { x2 -= X2_STEPS_BASE; wrte = true; } \
+        if (x2 <= -X2_STEPS_BASE) { x2 += X2_STEPS_BASE; wrte = true; } \
+        if (wrte) WRITE(X2_STEP_PIN,STATE); \
+      }while(0)
+    #else
+      #define X2_STEP_WRITE(STATE) WRITE(X2_STEP_PIN,STATE)
+    #endif
   #endif
   #define X2_STEP_READ() bool(READ(X2_STEP_PIN))
 #endif
